@@ -1,0 +1,437 @@
+<!DOCTYPE html><html><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"><meta http-equiv="x-dns-prefetch-control" content="off"><script src="https://puc.poecdn.net/authenticated_preview_page/standard.3ef2c256959faf5a756d.js"></script>
+    <meta charset="utf-8">
+    <title>Poe</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="https://puc.poecdn.net/authenticated_preview_page/disableWebRTC.9710cebe07429a9e8e06.js"></script><meta name="x-poe-allow-downloads" content="true"><meta name="x-poe-datastore-behavior" content="disabled"><script src="https://puc.poecdn.net/authenticated_preview_page/tw.b9024aecac666455e183.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/deps.faccd16000d314dc16d5.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/exports.b0f0f482cdeb5302b0b9.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/renderer.75c73ae6b4235f62945a.js"></script><script>Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _react = require('react'); var _react2 = _interopRequireDefault(_react);
+var _lucidereact = require('lucide-react');
+
+// ------------------- 資料數據區 (含 HTML 標記) -------------------
+
+// 輔助變數：定義紅色樣式
+const HL = "text-red-600 font-bold";
+
+const QUIZ_DATA = [
+  {
+    id: 1,
+    question: `作者<span class="${HL}">歐陽修</span>是何許人也？請簡要介紹其生平與文學地位。`,
+    answer: `<span class="${HL}">歐陽修</span>是北宋著名的文學家與史學家，為<span class="${HL}">唐宋八大家</span>之一。他出身貧寒，勤學聰穎，在文學上倡導古文運動，主張文章應「<span class="${HL}">明道</span>」、「<span class="${HL}">致用</span>」，並積極培養後進。`
+  },
+  {
+    id: 2,
+    question: `《賣油翁》一文選自哪部著作？該著作的性質為何？`,
+    answer: `本文選自歐陽修晚年所作的《<span class="${HL}">歸田錄</span>》。此書屬於<span class="${HL}">歷史筆記</span>，記錄了朝廷遺事、士大夫的軼聞趣談，內容豐富，可補充正史之不足。`
+  },
+  {
+    id: 3,
+    question: `故事開頭，<span class="${HL}">陳堯咨</span>對自己的射箭技術抱持何種態度？`,
+    answer: `<span class="${HL}">陳堯咨</span>對自己的射箭技術感到非常自負與驕傲。文中描述他「善射，當世無雙，公亦以此<span class="${HL}">自矜</span>」，顯示他認為自己的箭術天下第一。`
+  },
+  {
+    id: 4,
+    question: `面對陳堯咨「十中八九」的精湛箭術，<span class="${HL}">賣油翁</span>的反應為何？`,
+    answer: `<span class="${HL}">賣油翁</span>的反應十分平淡。他看見陳堯咨射出十箭中了八九箭，只是微微點了點頭（<span class="${HL}">微頷之</span>），並未表現出特別的讚賞或驚奇。`
+  },
+  {
+    id: 5,
+    question: `賣油翁如何解釋陳堯咨高超的箭術？`,
+    answer: `賣油翁認為陳堯咨的箭術並無其他奧妙之處，只是手法純熟的結果而已。他對陳堯咨說：「<span class="${HL}">無他，但手熟爾</span>」，點明了練習的重要性。`
+  },
+  {
+    id: 6,
+    question: `賣油翁如何向陳堯咨展示自己「手熟」的技藝？`,
+    answer: `賣油翁將一個葫蘆置於地上，用一枚銅錢覆蓋其口，再緩慢地用油杓將油從錢孔中注入葫蘆，而銅錢完全沒有沾濕。他以此證明自己<span class="${HL}">酌油</span>的技術同樣是熟練的成果。`
+  },
+  {
+    id: 7,
+    question: `本文旨在闡明何種核心道理？`,
+    answer: `本文的核心道理是「<span class="${HL}">熟能生巧</span>」。文章藉由賣油翁精湛的酌油技術，說明無論是射箭還是倒油，任何技藝只要經過反覆練習，便能達到出神入化的境界。`
+  },
+  {
+    id: 8,
+    question: `作者如何在本篇短文中製造情節的<span class="${HL}">懸念</span>與<span class="${HL}">衝突</span>？`,
+    answer: `作者先描寫陳堯咨箭術高超，卻引來賣油翁「微頷之」的平淡反應，製造了懸念。接著，賣油翁「但手熟爾」的評論激怒了自負的陳堯咨，從而產生了人物間的矛盾與衝突，使情節變得緊張。`
+  },
+  {
+    id: 9,
+    question: `根據文中的描寫，陳堯咨是個怎樣的人物？`,
+    answer: `陳堯咨是一個技藝高超但<span class="${HL}">自負</span>、<span class="${HL}">好勝</span>的人物。從他對賣油翁的質疑（「吾射不亦精乎？」）和憤怒（「爾安敢輕吾射！」），可以看出他的驕傲；但最後他能「<span class="${HL}">笑而遣之</span>」，也顯示出他知錯能改、豁達開朗的一面。`
+  },
+  {
+    id: 10,
+    question: `文中的賣油翁具有什麼樣的形象特點？`,
+    answer: `賣油翁是一位技藝精湛、深藏不露且處事<span class="${HL}">不亢不卑</span>的長者。從他「<span class="${HL}">睨之</span>」、「微頷之」的神情，到從容不迫地酌油，皆展現出他因技藝純熟而來的自信與沉穩。`
+  }
+];
+
+const ESSAY_DATA = [
+  {
+    id: 1,
+    question: `人物對比分析：作者如何透過陳堯咨與賣油翁這兩個角色的鮮明對比，來突顯文章「<span class="${HL}">熟能生巧</span>」的主題？`,
+    answer: `作者巧妙地將身分地位懸殊的兩人並置，形成強烈對比，以深化主題。\n\n1. 陳堯咨是「<span class="${HL}">康肅公</span>」，地位顯赫，箭術「當世無雙」，形象高高在上且充滿「<span class="${HL}">自矜</span>」之氣。\n2. 賣油翁則是一個身分平凡的市井小民，不見經傳。\n\n然而，正是這位平凡的賣油翁，以其「<span class="${HL}">不亢不卑</span>」的態度和神乎其技的酌油功夫，向地位尊貴的陳堯咨揭示了「凡事熟能生巧，無須自恃」的普遍真理。這種身分與智慧的反差，有力地證明了真正的技藝源於實踐而非天賦或地位，從而深刻地突顯了「熟能生巧」這一核心主題。`
+  },
+  {
+    id: 2,
+    question: `情節結構剖析：試分析《賣油翁》一文的故事情節發展，說明作者如何鋪陳、製造衝突，並最終化解矛盾。`,
+    answer: `本文情節緊湊，層次分明：\n\n1. <span class="${HL}">開端</span>：文章起初介紹陳堯咨箭術高超，並「以此自矜」，為故事埋下伏筆。\n2. <span class="${HL}">發展與衝突</span>：陳堯咨在家中射箭，十中八九，但賣油翁僅「微頷之」，其冷淡的反應引發了陳堯咨的質疑。賣油翁一句「無他，但手熟爾」的評論，更是直接點燃了陳堯咨的怒火（「<span class="${HL}">忿然</span>」），使矛盾衝突升至頂點，氣氛變得緊張。\n3. <span class="${HL}">高潮與化解</span>：正當衝突一觸即發時，賣油翁並未爭辯，而是不慌不忙地進行了一場精彩的酌油表演。他將油從錢孔注入葫蘆而錢不濕，以無可辯駁的事實證明了「手熟」的道理，巧妙地化解了緊張氣氛。\n4. <span class="${HL}">結局</span>：陳堯咨親眼目睹後心領神會，領悟了其中道理，最終「<span class="${HL}">笑而遣之</span>」，衝突得以圓滿解決，主題也隨之彰顯。`
+  },
+  {
+    id: 3,
+    question: `對話語言賞析：請探討文中對話的巧妙之處。這些對話如何生動地揭示人物的性格與心理狀態，並推動故事情節的發展？`,
+    answer: `文中的對話簡潔而精妙，極富表現力：\n\n1. 陳堯咨的提問：「汝亦知射乎？吾射不亦精乎？」連續兩個問題，生動地展現了他因技藝未獲讚賞而產生的不解與急於自我證明的心理。而後的「<span class="${HL}">爾安敢輕吾射！</span>」則語帶反詰，將其被輕視後的憤怒與自負心態刻劃得淋漓盡致。\n2. 賣油翁的回答：「<span class="${HL}">無他，但手熟爾</span>」與「<span class="${HL}">我亦無他，惟手熟爾</span>」，兩句話語極其簡潔，卻前後呼應，鏗鏘有力地道出了全文的核心觀點。這平淡而充滿自信的回答，不僅展現了他洞悉事理的智慧，也與陳堯咨的急躁形成對比，有效地推動了情節，並點明了主旨。`
+  },
+  {
+    id: 4,
+    question: `人物刻劃技巧：根據「賞析重點」，分析作者運用了哪些描寫手法來塑造陳堯咨和賣油翁的鮮明形象？請舉例說明。`,
+    answer: `作者運用了精煉的動作與神情描寫，使人物形象躍然紙上：\n\n1. 刻劃陳堯咨：作者通過「<span class="${HL}">自矜</span>」一詞點明其性格基礎。接著透過他的心理歷程——從「質疑」到「忿然」，再到最後的「了然而笑」——來展現其性格的轉變與立體感。這些心理描寫與他「善射，當世無雙」的背景相互照應，使其自負好勝的形象極為生動。\n2. 刻劃賣油翁：作者對賣油翁的描寫則更為細膩具體。開頭用「<span class="${HL}">睨之</span>」、「<span class="${HL}">微頷之</span>」兩個動詞，簡潔地勾勒出他漫不經心、見多識廣的神態。在酌油的關鍵情節中，作者連續使用「取」、「置」、「覆」、「酌」、「瀝」等一連串精確的動詞，描摹出他嫻熟靈巧的動作。而一個「<span class="${HL}">徐</span>」字，更突顯出其從容不迫、胸有成竹的氣度，成功塑造了一個深藏不露、充滿智慧的長者形象。`
+  },
+  {
+    id: 5,
+    question: `寓意與啟示：除了「熟能生巧」之外，《賣油翁》的故事還給予我們關於技藝、練習與謙遜態度的哪些啟示？請結合文本內容加以闡述。`,
+    answer: `《賣油翁》的故事除了闡明「熟能生巧」的核心道理外，還蘊含著深刻的啟示：\n\n1. <span class="${HL}">謙遜的態度</span>：故事教導我們，即使擁有一技之長，也應保持謙遜。陳堯咨因箭術高超而自矜，但最終從一位平凡的賣油翁身上學到了寶貴的一課。這提醒我們，任何領域都有其高深之處，天外有天，人外有人，驕傲自滿是進步的阻礙。\n2. <span class="${HL}">實踐的重要性</span>：賣油翁的技藝並非來自理論，而是源於日復一日的酌油實踐。這強調了實踐出真知的道理，無論多麼高深的理論，都必須通過反覆實踐才能真正掌握，並化為精湛的技藝。\n3. <span class="${HL}">平凡中的不凡</span>：故事中的智慧並非來自達官顯貴，而是來自一位平凡的賣油翁。這啟示我們，智慧與技藝無關社會地位，應尊重各行各業的專業人士，並樂於向身邊看似平凡的人學習。`
+  }
+];
+
+const VOCAB_DATA = [
+  { term: "陳康肅公堯咨", def: "陳堯咨（公元 970–1034），北宋人，進士第一，善於射箭，死後謚號「康肅」。" },
+  { term: "自矜", def: "自負、自誇。" },
+  { term: "嘗", def: "曾經。" },
+  { term: "圃", def: "園地，此處指家中練習射箭的場地。" },
+  { term: "釋擔", def: "放下挑在擔上的東西。釋：放下。" },
+  { term: "睨", def: "斜著眼睛看，表示不以為然、漫不經心。" },
+  { term: "頷", def: "原指下巴，此處作動詞，指點頭，表示讚許。" },
+  { term: "射", def: "此處作名詞用，指箭術。" },
+  { term: "不亦精乎", def: "「不亦……乎」是表示肯定的反問句式，意為「不是很精湛嗎？」" },
+  { term: "但手熟爾", def: "只是手法純熟罷了。爾：而已、罷了，語氣助詞。" },
+  { term: "忿然", def: "憤怒的樣子。" },
+  { term: "輕", def: "輕視。" },
+  { term: "以我酌油知之", def: "憑藉我倒油的經驗，知道這個道理。以：憑藉。酌：斟、倒。" },
+  { term: "乃", def: "於是。" },
+  { term: "覆", def: "覆蓋。" },
+  { term: "徐", def: "緩慢地。" },
+  { term: "杓", def: "通「勺」，舀東西的器具。" },
+  { term: "瀝", def: "滴下。之：代詞，指葫蘆。" },
+  { term: "惟", def: "只是、不過。" },
+  { term: "遣之", def: "打發他離開。" }
+];
+
+// ------------------- 組件區 -------------------
+
+const TabButton = ({ active, onClick, icon: Icon, label }) => (
+  _react2.default.createElement('button', {
+    onClick: onClick,
+    className: `flex items-center justify-center w-full py-3 px-4 text-sm font-medium rounded-lg transition-all duration-200 
+      ${active 
+        ? 'bg-amber-600 text-white shadow-md transform scale-[1.02]' 
+        : 'bg-stone-100 text-stone-600 hover:bg-stone-200'}`,}
+
+    , _react2.default.createElement(Icon, { className: "w-4 h-4 mr-2"  ,} )
+    , label
+  )
+);
+
+const AccordionItem = ({ id, question, answer, isOpen, toggle, type, onSpeak, isSpeaking }) => {
+  // 移除 HTML 標籤以供朗讀
+  const stripHtml = (html) => {
+    const tmp = document.createElement("DIV");
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || "";
+  };
+
+  const handleSpeakClick = (e) => {
+    e.stopPropagation();
+    const textToRead = `問題：${stripHtml(question)}。答案：${stripHtml(answer)}`;
+    onSpeak(textToRead, id);
+  };
+
+  return (
+    _react2.default.createElement('div', { className: "bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden mb-4 transition-all duration-300 hover:shadow-md"         ,}
+      , _react2.default.createElement('div', {
+        className: "w-full text-left p-5 flex items-start justify-between bg-white hover:bg-stone-50 transition-colors cursor-pointer"         ,
+        onClick: () => toggle(id),}
+
+        , _react2.default.createElement('div', { className: "flex gap-4 flex-1"  ,}
+          , _react2.default.createElement('div', { className: `flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold
+            ${type === 'quiz' ? 'bg-amber-100 text-amber-700' : 'bg-stone-200 text-stone-700'}`,}
+            , id
+          )
+          , _react2.default.createElement('div', { className: "flex-1",}
+             /* 使用 dangerouslySetInnerHTML 渲染帶有紅色關鍵詞的 HTML */
+            , _react2.default.createElement('h3', { 
+              className: "text-lg font-medium text-stone-800 pt-0.5 leading-relaxed"    ,
+              dangerouslySetInnerHTML: { __html: question },}
+            )
+          )
+        )
+
+        , _react2.default.createElement('div', { className: "flex items-center gap-3 ml-4 flex-shrink-0"    ,}
+          , _react2.default.createElement('button', {
+            onClick: handleSpeakClick,
+            className: `p-2 rounded-full transition-colors ${isSpeaking ? 'bg-amber-100 text-amber-600' : 'text-stone-400 hover:text-amber-600 hover:bg-stone-100'}`,
+            title: isSpeaking ? "停止朗讀" : "朗讀本題",}
+
+            , isSpeaking ? _react2.default.createElement(_lucidereact.Square, { className: "w-5 h-5 fill-current"  ,} ) : _react2.default.createElement(_lucidereact.Volume2, { className: "w-5 h-5" ,} )
+          )
+          , isOpen ? _react2.default.createElement(_lucidereact.ChevronUp, { className: "w-5 h-5 text-stone-400"  ,} ) : _react2.default.createElement(_lucidereact.ChevronDown, { className: "w-5 h-5 text-stone-400"  ,} )
+        )
+      )
+
+      , isOpen && (
+        _react2.default.createElement('div', { className: "p-5 pt-0 bg-stone-50 border-t border-stone-100 animate-in slide-in-from-top-2"      ,}
+          , _react2.default.createElement('div', { className: "mt-4 text-stone-700 leading-relaxed pl-12"   ,}
+            , _react2.default.createElement('span', { className: "font-semibold text-amber-700 block mb-2"   ,}, "解析：")
+            /* 使用 dangerouslySetInnerHTML 渲染帶有紅色關鍵詞的 HTML */
+            , _react2.default.createElement('div', { className: "whitespace-pre-line", dangerouslySetInnerHTML: { __html: answer },} )
+          )
+        )
+      )
+    )
+  );
+};
+
+ function OilSellerStudyGuide() {
+  const [activeTab, setActiveTab] = _react.useState.call(void 0, 'quiz');
+  const [expandedItems, setExpandedItems] = _react.useState.call(void 0, {});
+  const [searchTerm, setSearchTerm] = _react.useState.call(void 0, '');
+  const [speakingId, setSpeakingId] = _react.useState.call(void 0, null);
+  const synthRef = _react.useRef.call(void 0, null);
+
+  _react.useEffect.call(void 0, () => {
+    // 初始化語音合成
+    if (typeof window !== 'undefined') {
+      synthRef.current = window.speechSynthesis;
+    }
+    // 清理函數：組件卸載時停止朗讀
+    return () => {
+      if (synthRef.current) {
+        synthRef.current.cancel();
+      }
+    };
+  }, []);
+
+  const handleSpeak = (text, id) => {
+    if (!synthRef.current) return;
+
+    // 如果點擊的是正在朗讀的項目，則停止
+    if (speakingId === id) {
+      synthRef.current.cancel();
+      setSpeakingId(null);
+      return;
+    }
+
+    // 停止之前的朗讀
+    synthRef.current.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'zh-TW'; // 設定為繁體中文
+    utterance.rate = 1; // 語速
+    
+    utterance.onend = () => {
+      setSpeakingId(null);
+    };
+
+    utterance.onerror = () => {
+      setSpeakingId(null);
+    };
+
+    setSpeakingId(id);
+    synthRef.current.speak(utterance);
+  };
+
+  const toggleItem = (id) => {
+    setExpandedItems(prev => ({
+      ...prev,
+      [id]: !prev[id]
+    }));
+  };
+
+  const filteredVocab = VOCAB_DATA.filter(item => 
+    item.term.includes(searchTerm) || item.def.includes(searchTerm)
+  );
+
+  return (
+    _react2.default.createElement('div', { className: "min-h-screen bg-stone-50 font-sans text-stone-900 pb-12"    ,}
+      /* Header */
+      , _react2.default.createElement('div', { className: "bg-white border-b border-stone-200 shadow-sm sticky top-0 z-10"      ,}
+        , _react2.default.createElement('div', { className: "max-w-4xl mx-auto px-4 py-4 sm:px-6 lg:px-8"     ,}
+          , _react2.default.createElement('div', { className: "flex items-center justify-between"  ,}
+            , _react2.default.createElement('div', { className: "flex items-center gap-3"  ,}
+              , _react2.default.createElement('div', { className: "bg-amber-600 p-2 rounded-lg"  ,}
+                , _react2.default.createElement(_lucidereact.Scroll, { className: "w-6 h-6 text-white"  ,} )
+              )
+              , _react2.default.createElement('div', null
+                , _react2.default.createElement('h1', { className: "text-xl font-bold text-stone-800"  ,}, "《賣油翁》學習指南")
+                , _react2.default.createElement('p', { className: "text-xs text-stone-500" ,}, "歐陽修 • 歸田錄 • 熟能生巧"    )
+              )
+            )
+          )
+        )
+      )
+
+      , _react2.default.createElement('div', { className: "max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-8"     ,}
+        /* Introduction Card */
+        , _react2.default.createElement('div', { className: "bg-gradient-to-br from-amber-50 to-white rounded-xl p-6 border border-amber-100 mb-8 shadow-sm"        ,}
+          , _react2.default.createElement('div', { className: "flex items-start gap-4"  ,}
+            , _react2.default.createElement(_lucidereact.Info, { className: "w-6 h-6 text-amber-600 flex-shrink-0 mt-1"    ,} )
+            , _react2.default.createElement('div', null
+              , _react2.default.createElement('h2', { className: "text-lg font-semibold text-amber-900 mb-2"   ,}, "學習重點")
+              , _react2.default.createElement('p', { className: "text-stone-700 leading-relaxed" ,}, "本指南深入剖析歐陽修經典散文《賣油翁》。重點詞彙已標示為"
+                , _react2.default.createElement('span', { className: "text-red-600 font-bold" ,}, "紅色"), "。點擊題目旁的喇叭圖示 " , _react2.default.createElement(_lucidereact.Volume2, { className: "w-4 h-4 inline text-stone-500"   ,} ), " 可聆聽朗讀。"
+              )
+            )
+          )
+        )
+
+        /* Navigation Tabs */
+        , _react2.default.createElement('div', { className: "grid grid-cols-3 gap-2 mb-6"   ,}
+          , _react2.default.createElement(TabButton, { 
+            active: activeTab === 'quiz', 
+            onClick: () => { setActiveTab('quiz'); if(synthRef.current) synthRef.current.cancel(); setSpeakingId(null); }, 
+            icon: _lucidereact.HelpCircle, 
+            label: "簡答測驗",} 
+          )
+          , _react2.default.createElement(TabButton, { 
+            active: activeTab === 'essay', 
+            onClick: () => { setActiveTab('essay'); if(synthRef.current) synthRef.current.cancel(); setSpeakingId(null); }, 
+            icon: _lucidereact.PenTool, 
+            label: "申論解析",} 
+          )
+          , _react2.default.createElement(TabButton, { 
+            active: activeTab === 'vocab', 
+            onClick: () => { setActiveTab('vocab'); if(synthRef.current) synthRef.current.cancel(); setSpeakingId(null); }, 
+            icon: _lucidereact.BookOpen, 
+            label: "詞彙表",} 
+          )
+        )
+
+        /* Content Area */
+        , _react2.default.createElement('div', { className: "transition-all duration-300" ,}
+
+          /* Quiz Section */
+          , activeTab === 'quiz' && (
+            _react2.default.createElement('div', { className: "space-y-4",}
+              , _react2.default.createElement('div', { className: "flex justify-between items-center mb-4 px-1"    ,}
+                , _react2.default.createElement('h2', { className: "text-lg font-bold text-stone-700"  ,}, "基礎理解測驗 (10題)" )
+                , _react2.default.createElement('button', { 
+                  onClick: () => setExpandedItems({}),
+                  className: "text-sm text-stone-500 hover:text-amber-600 underline"   ,}
+, "收起所有答案"
+
+                )
+              )
+              , QUIZ_DATA.map(item => (
+                _react2.default.createElement(AccordionItem, { 
+                  key: item.id,
+                  ...item,
+                  isOpen: !!expandedItems[item.id],
+                  toggle: toggleItem,
+                  type: "quiz",
+                  onSpeak: handleSpeak,
+                  isSpeaking: speakingId === item.id,}
+                )
+              ))
+            )
+          )
+
+          /* Essay Section */
+          , activeTab === 'essay' && (
+            _react2.default.createElement('div', { className: "space-y-6",}
+              , _react2.default.createElement('div', { className: "flex justify-between items-center mb-4 px-1"    ,}
+                , _react2.default.createElement('h2', { className: "text-lg font-bold text-stone-700"  ,}, "深度申論解析 (5題)" )
+                , _react2.default.createElement('button', { 
+                  onClick: () => setExpandedItems({}),
+                  className: "text-sm text-stone-500 hover:text-amber-600 underline"   ,}
+, "收起所有解析"
+
+                )
+              )
+              , ESSAY_DATA.map(item => (
+                _react2.default.createElement(AccordionItem, { 
+                  key: item.id,
+                  ...item,
+                  isOpen: !!expandedItems[item.id],
+                  toggle: toggleItem,
+                  type: "essay",
+                  onSpeak: handleSpeak,
+                  isSpeaking: speakingId === item.id,}
+                )
+              ))
+            )
+          )
+
+          /* Vocabulary Section */
+          , activeTab === 'vocab' && (
+            _react2.default.createElement('div', { className: "bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden"     ,}
+              , _react2.default.createElement('div', { className: "p-4 border-b border-stone-200 bg-stone-50"   ,}
+                , _react2.default.createElement('div', { className: "relative",}
+                  , _react2.default.createElement(_lucidereact.Search, { className: "absolute left-3 top-1/2 transform -translate-y-1/2 text-stone-400 w-5 h-5"       ,} )
+                  , _react2.default.createElement('input', {
+                    type: "text",
+                    placeholder: "搜尋詞語或釋義...",
+                    value: searchTerm,
+                    onChange: (e) => setSearchTerm(e.target.value),
+                    className: "w-full pl-10 pr-4 py-2 rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"          ,}
+                  )
+                )
+              )
+
+              , _react2.default.createElement('div', { className: "overflow-x-auto",}
+                , _react2.default.createElement('table', { className: "min-w-full divide-y divide-stone-200"  ,}
+                  , _react2.default.createElement('thead', { className: "bg-stone-50",}
+                    , _react2.default.createElement('tr', null
+                      , _react2.default.createElement('th', { scope: "col", className: "px-6 py-3 text-left text-xs font-medium text-stone-500 uppercase tracking-wider w-1/4"        ,}, "詞語"
+
+                      )
+                      , _react2.default.createElement('th', { scope: "col", className: "px-6 py-3 text-left text-xs font-medium text-stone-500 uppercase tracking-wider"       ,}, "釋義"
+
+                      )
+                      , _react2.default.createElement('th', { scope: "col", className: "px-6 py-3 text-right text-xs font-medium text-stone-500 uppercase tracking-wider w-16"        ,}, "朗讀"
+
+                      )
+                    )
+                  )
+                  , _react2.default.createElement('tbody', { className: "bg-white divide-y divide-stone-200"  ,}
+                    , filteredVocab.length > 0 ? (
+                      filteredVocab.map((item, index) => {
+                        const vocabId = `vocab-${index}`;
+                        const isSpeaking = speakingId === vocabId;
+                        return (
+                          _react2.default.createElement('tr', { key: index, className: "hover:bg-amber-50 transition-colors" ,}
+                            , _react2.default.createElement('td', { className: "px-6 py-4 whitespace-nowrap text-sm font-bold text-red-700"     ,}
+                              , item.term
+                            )
+                            , _react2.default.createElement('td', { className: "px-6 py-4 text-sm text-stone-700"   ,}
+                              , item.def
+                            )
+                            , _react2.default.createElement('td', { className: "px-6 py-4 text-right"  ,}
+                              , _react2.default.createElement('button', {
+                                onClick: () => handleSpeak(`${item.term}。${item.def}`, vocabId),
+                                className: `p-2 rounded-full transition-colors ${isSpeaking ? 'bg-amber-100 text-amber-600' : 'text-stone-400 hover:text-amber-600 hover:bg-stone-100'}`,}
+
+                                , isSpeaking ? _react2.default.createElement(_lucidereact.Square, { className: "w-4 h-4 fill-current"  ,} ) : _react2.default.createElement(_lucidereact.Volume2, { className: "w-4 h-4" ,} )
+                              )
+                            )
+                          )
+                        );
+                      })
+                    ) : (
+                      _react2.default.createElement('tr', null
+                        , _react2.default.createElement('td', { colSpan: "3", className: "px-6 py-8 text-center text-stone-500"   ,}, "找不到相關詞語"
+
+                        )
+                      )
+                    )
+                  )
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+  );
+} exports.default = OilSellerStudyGuide;
+</script></head>
+  <body>
+  
+
+<div id="preview-app"></div></body></html>
